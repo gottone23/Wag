@@ -317,18 +317,9 @@ function nameReply(text, r){
     const intro = typeof vals[0] === "object" ? `<p>Ecco dove dormirai:</p>` : "";
     return intro + stayCard(vals[0]);
   }
-  // più persone con lo stesso nome: possibile omonimia tra gruppi diversi.
-  // mostriamo ciascuna sistemazione etichettata col gruppo, cosi l'ospite riconosce la propria.
   const entries = uniqueVals(r, v => v);
-  const sameGroupCount = {};
-  entries.forEach(e => sameGroupCount[e.g] = (sameGroupCount[e.g] || 0) + 1);
-  const allDistinctGroups = entries.every(e => sameGroupCount[e.g] === 1);
-  if (allDistinctGroups){
-    return `<p>Ho trovato più persone con questo nome, in gruppi diversi — probabile omonimia. Guarda qual è il tuo gruppo (chi ti ha invitato):</p>`
-      + entries.map(e => `<div class="block"><span class="label">Gruppo ${esc(e.g)}</span></div>` + stayCard(e.s)).join("");
-  }
-  return `<p>Con questo nome ho trovato più persone. Ecco le sistemazioni:</p>` + vals.map(stayCard).join("")
-    + `<p>Se non riconosci la tua, scrivici il tuo gruppo (es. Ottone, Lerose, Milano, Vittoria, Brianza) e ti aiutiamo a capire qual è la tua riga.</p>`;
+  return `<p>Con questo nome ho trovato più persone. Ecco le sistemazioni:</p>`
+    + entries.map(e => `<div class="block"><span class="label">Gruppo ${esc(e.g)}</span></div>` + stayCard(e.s)).join("");
 }
 
 function referenteReply(text, r){
