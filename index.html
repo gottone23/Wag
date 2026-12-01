@@ -193,6 +193,7 @@ const ANSWERS = {
     <div class="block"><span class="label">Sposo</span><p><a class="num" href="tel:+393938125710">393 812 5710</a> · <a href="https://wa.me/393938125710" target="_blank" rel="noopener">WhatsApp</a></p></div>
     <div class="block"><span class="label">Sposa</span><p><a class="num" href="tel:+393401672209">340 167 2209</a> · <a href="https://wa.me/393401672209" target="_blank" rel="noopener">WhatsApp</a></p></div>
     <div class="block"><span class="label">Referente per gli ospiti</span><p>Dipende dal tuo gruppo. Scrivi il tuo <b>nome e cognome</b> e ti dico chi contattare.</p></div>
+    <div class="block"><span class="label">Allergie o intolleranze?</span><p>Scrivi "allergie" per il link rapido WhatsApp agli sposi.</p></div>
     <div class="block"><span class="label">Taxi e NCC in zona</span><p>${todo("Da aggiungere")}</p></div>
     <div class="block"><span class="label">Aeroporto di Lamezia Terme</span><p class="num">+39 0968 414385</p></div>
     <div class="block"><span class="label">Emergenze</span><p class="num">112</p></div>`,
@@ -215,15 +216,21 @@ const ANSWERS = {
       <button type="button" class="copybtn" data-copy="IT98P0623051272000047772875">Copia IBAN</button>
     </div>
     <p>Grazie di cuore! 🥂</p>`,
+  allergie: () => `
+    <p>Se hai <b>allergie o intolleranze alimentari</b>, scrivile direttamente agli sposi su WhatsApp così possiamo segnalarle al ristorante:</p>
+    <div class="block"><span class="label">Sposo</span><p><a href="https://wa.me/393938125710?text=${encodeURIComponent("Ciao! Vi scrivo per segnalarvi una mia allergia/intolleranza alimentare: ")}" target="_blank" rel="noopener">Scrivi su WhatsApp a Giuseppe</a></p></div>
+    <div class="block"><span class="label">Sposa</span><p><a href="https://wa.me/393401672209?text=${encodeURIComponent("Ciao! Vi scrivo per segnalarvi una mia allergia/intolleranza alimentare: ")}" target="_blank" rel="noopener">Scrivi su WhatsApp ad Arianna</a></p></div>
+    <p>Grazie, è molto importante per noi saperlo in anticipo! 💛</p>`,
   aiuto: () => `<p>Posso aiutarti con queste cose. Tocca un pulsante qui sotto oppure scrivi la tua domanda.</p>`
 };
 
 const CHIPS = [
   ["Dove dormo?","dormire"],["Programma","programma"],["Come arrivare","arrivare"],
-  ["Chiesa e ricevimento","luoghi"],["Case degli sposi","case"],["Parcheggio","parcheggio"],["Numeri utili","numeri"],["Chi contatto?","referente"],["Regalo di nozze","regalo"],["Dove mangiare","mangiare"]
+  ["Chiesa e ricevimento","luoghi"],["Case degli sposi","case"],["Parcheggio","parcheggio"],["Numeri utili","numeri"],["Chi contatto?","referente"],["Regalo di nozze","regalo"],["Dove mangiare","mangiare"],["Allergie e intolleranze","allergie"]
 ];
 
 const INTENTS = [
+  ["allergie", /allergi|intolleran|celiac|vegetarian|vegan|senza glutine/],
   ["parcheggio", /parcheg|posteggi|parcare/],
   ["dormire", /dorm|allogg|hotel|albergo|b ?& ?b|bnb|stanza|camera|pernott|sistemaz|struttura|check/],
   ["arrivare", /arriv|aereo|aeropor|volo|voli|treno|stazione|autobus|bus|flix|auto|macchina|strada|indicazion|noleggi|lamezia|navetta|raggiung/],
