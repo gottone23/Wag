@@ -155,8 +155,7 @@ const ANSWERS = {
         <li><b>18:00</b> · Rinfresco appena fuori dalla chiesa</li>
         <li><b>20:00</b> · Apertura buffet alla Tenuta del Fallao</li>
       </ul></div>
-    <p>Ti consigliamo di arrivare in chiesa 15–20 minuti prima.</p>`,
-  luoghi: () => `
+    <p>Ti consigliamo di arrivare in chiesa 15–20 minuti prima.</p>
     <div class="block"><span class="label">Cerimonia · ore 16:30</span>
       <p><b>Chiesa di San Rocco</b><br>Cutro (KR)</p>
       <p><a href="${MAPS(CHIESA)}" target="_blank" rel="noopener">Apri su Google Maps</a> · <a href="${DIR(CHIESA)}" target="_blank" rel="noopener">Indicazioni</a></p></div>
@@ -229,8 +228,8 @@ const ANSWERS = {
 };
 
 const CHIPS = [
-  ["Dove dormo?","dormire"],["Programma","programma"],["Come arrivare","arrivare"],
-  ["Chiesa e ricevimento","luoghi"],["Case degli sposi","case"],["Parcheggio","parcheggio"],["Numeri utili","numeri"],["Help me 🆘","referente"],["Regalo di nozze","regalo"],["Dove mangiare","mangiare"],["Allergie e intolleranze","allergie"]
+  ["Dove dormo?","dormire"],["Programma e location","programma"],["Come arrivare","arrivare"],
+  ["Case degli sposi","case"],["Parcheggio","parcheggio"],["Numeri utili","numeri"],["Help me 🆘","referente"],["Regalo di nozze","regalo"],["Dove mangiare","mangiare"],["Allergie e intolleranze","allergie"]
 ];
 
 const INTENTS = [
@@ -243,8 +242,7 @@ const INTENTS = [
   ["referente", /referent|capogruppo|chi contatt|chi devo (contattare|chiamare)|responsabile/],
   ["numeri", /numer|telefon|contatt|chiama|taxi|ncc|emergen|cellulare|whatsapp/],
   ["case", /\bcasa|\bcase\b|sposa|sposo|sposi/],
-  ["luoghi", /chiesa|san rocco|ricevim|tenuta|fallao|indirizz|location|dove si|festa|cena|pranzo|mappa/],
-  ["programma", /orari|ora |che ora|quando|messa|cerimon|programma|data|giorno|inizia/]
+  ["programma", /chiesa|san rocco|ricevim|tenuta|fallao|indirizz|location|dove si|festa|cena|pranzo|mappa|orari|ora |che ora|quando|messa|cerimon|programma|data|giorno|inizia/]
 ];
 
 let mode = null;
