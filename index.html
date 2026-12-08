@@ -393,7 +393,9 @@ function handle(text){
   if (intent){ mode = null; return botSay(ANSWERS[intent]()); }
   if (mode === "referente"){ return botSay(referenteReply(text, r)); }
   if (mode === "name"){ return botSay(nameReply(text, r)); }
-  botSay(`<p>Non sono sicuro di aver capito. Scegli un argomento qui sotto, oppure scrivi il tuo nome e cognome per sapere dove dormirai.</p>`);
+  botSay(`<p>Non sono sicuro di aver capito. Scegli un argomento qui sotto, oppure scrivi il tuo nome e cognome per sapere dove dormirai.</p>
+    <p>Se la tua domanda non rientra in questi argomenti, scrivi direttamente agli sposi:</p>
+    <div class="block"><p><a href="https://wa.me/393938125710?text=${encodeURIComponent("Ciao! Ho una domanda: ")}" target="_blank" rel="noopener">Scrivi su WhatsApp a Giuseppe</a> · <a href="https://wa.me/393401672209?text=${encodeURIComponent("Ciao! Ho una domanda: ")}" target="_blank" rel="noopener">o ad Arianna</a></p></div>`);
 }
 
 function ask(label, key){
