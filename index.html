@@ -90,9 +90,34 @@ input::placeholder{color:var(--muted)}
 .suggest button:hover,.suggest button:active{background:var(--line)}
 @media (prefers-reduced-motion: reduce){.typing i{animation:none;opacity:.6}.log{scroll-behavior:auto}}
 @media (max-width:420px){h1{font-size:29px}}
+
+.welcome{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:30;transition:opacity .5s ease,visibility .5s}
+.welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-inner{max-width:420px;width:100%;padding:0 max(28px, env(safe-area-inset-left, 0px)) 0 max(28px, env(safe-area-inset-right, 0px));text-align:center;display:flex;flex-direction:column;align-items:center}
+.welcome-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.welcome h1{font-family:var(--font-display);font-weight:500;font-size:46px;line-height:1.08;margin:14px 0 0;text-wrap:balance}
+.welcome h1 em{font-style:italic;color:var(--olive)}
+.welcome-rule{width:40px;height:1px;background:var(--line);margin:22px 0}
+.welcome-place{font-size:15px;color:var(--muted)}
+.welcome-count{margin-top:28px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.welcome-count b{display:block;font-family:var(--font-display);font-size:54px;font-weight:500;color:var(--ink);line-height:1}
+.enter-btn{margin-top:36px;font:inherit;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--olive-ink);background:var(--olive);border:0;border-radius:999px;padding:14px 32px;cursor:pointer}
+.enter-btn:active{opacity:.85}
+@media (max-width:420px){.welcome h1{font-size:38px}.welcome-count b{font-size:44px}}
 </style>
 
-<div class="app">
+<div class="welcome" id="welcome">
+  <div class="welcome-inner">
+    <div class="welcome-eyebrow">Sabato 26 giugno 2027</div>
+    <h1>Arianna <em>e</em> Giuseppe</h1>
+    <div class="welcome-rule"></div>
+    <div class="welcome-place">Cutro (KR)</div>
+    <div class="welcome-count" id="welcomeCount" hidden></div>
+    <button class="enter-btn" id="enterBtn" type="button">Scopri le info utili</button>
+  </div>
+</div>
+
+<div class="app" id="chatApp" hidden>
   <header class="pad">
     <div>
       <div class="eyebrow">Sabato 26 giugno 2027 · Cutro (KR)</div>
@@ -450,9 +475,31 @@ function selectIban(btn){
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const days = Math.round((new Date(2027, 5, 26) - today) / 86400000);
   const el = document.getElementById("countdown");
-  if (days > 1){ el.innerHTML = `<b>${days}</b>giorni al sì`; el.hidden = false; }
-  else if (days === 1){ el.innerHTML = `<b>1</b>giorno al sì`; el.hidden = false; }
-  else if (days === 0){ el.innerHTML = `<b>Oggi</b>`; el.hidden = false; }
+  const welEl = document.getElementById("welcomeCount");
+  if (days > 1){
+    el.innerHTML = `<b>${days}</b>giorni al sì`; el.hidden = false;
+    welEl.innerHTML = `<b>${days}</b>giorni al sì`; welEl.hidden = false;
+  } else if (days === 1){
+    el.innerHTML = `<b>1</b>giorno al sì`; el.hidden = false;
+    welEl.innerHTML = `<b>1</b>giorno al sì`; welEl.hidden = false;
+  } else if (days === 0){
+    el.innerHTML = `<b>Oggi</b>`; el.hidden = false;
+    welEl.innerHTML = `<b>Oggi</b>`; welEl.hidden = false;
+  }
+})();
+
+(function setupWelcome(){
+  const welcome = document.getElementById("welcome");
+  const app = document.getElementById("chatApp");
+  const btn = document.getElementById("enterBtn");
+  if (!welcome || !app || !btn) return;
+  btn.addEventListener("click", () => {
+    app.hidden = false;
+    welcome.classList.add("hide");
+    setTimeout(() => { welcome.hidden = true; }, 500);
+    const input = document.getElementById("q");
+    if (input) setTimeout(() => input.focus({ preventScroll: true }), 200);
+  });
 })();
 
 bubble(`<p>Ciao! Siamo felicissimi che tu sia dei nostri.</p><p>Qui trovi tutto per il giorno del matrimonio: <b>dove dormirai</b>, il programma, come arrivare e i numeri utili. Tocca un pulsante qui sotto o scrivimi una domanda.</p>`, "bot");
