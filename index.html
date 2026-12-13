@@ -27,6 +27,7 @@
   --tag-ink:#7A5310;
   --font-display:"Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease-settle:cubic-bezier(.22,1,.36,1);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -47,7 +48,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-siz
 
 header{padding-block:18px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
-h1{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.05;margin:2px 0 0;text-wrap:balance}
+h1{font-family:var(--font-display);font-optical-sizing:auto;font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.01em;margin:2px 0 0;text-wrap:balance}
 h1 em{font-style:italic;color:var(--olive)}
 .sub{font-size:14px;color:var(--muted);margin-top:2px}
 .countdown{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -69,8 +70,8 @@ h1 em{font-style:italic;color:var(--olive)}
 .stay strong{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1.15;display:block}
 .num{font-variant-numeric:tabular-nums;font-weight:600;user-select:all}
 .iban{font-variant-numeric:tabular-nums;font-size:18px!important;letter-spacing:.03em;user-select:all}
-.copybtn{margin-top:10px;font:inherit;font-size:13px;font-weight:600;color:var(--olive);background:transparent;border:1.5px solid var(--olive);border-radius:999px;padding:6px 14px;cursor:pointer}
-.copybtn:active{background:var(--olive);color:var(--olive-ink)}
+.copybtn{margin-top:10px;font:inherit;font-size:13px;font-weight:600;color:var(--olive);background:transparent;border:1.5px solid var(--olive);border-radius:999px;padding:6px 14px;cursor:pointer;transition:transform .1s ease-out,background .15s,color .15s}
+.copybtn:active{background:var(--olive);color:var(--olive-ink);transform:scale(.94)}
 .typing{display:inline-flex;gap:4px;padding-block:4px}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite ease-in-out}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -78,12 +79,14 @@ h1 em{font-style:italic;color:var(--olive)}
 
 .chips{display:flex;gap:8px;overflow-x:auto;padding-block:10px;border-top:1px solid var(--line);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;font:inherit;font-size:14px;font-weight:500;color:var(--olive);background:transparent;border:1.5px solid var(--olive);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip{flex:0 0 auto;font:inherit;font-size:14px;font-weight:500;color:var(--olive);background:transparent;border:1.5px solid var(--olive);border-radius:999px;padding:7px 14px;cursor:pointer;transition:transform .1s ease-out,background .15s,color .15s}
 .chip:hover{background:var(--olive);color:var(--olive-ink)}
+.chip:active{transform:scale(.94)}
 form{display:flex;gap:8px;padding-block:4px 14px}
 input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:11px 16px}
 input::placeholder{color:var(--muted)}
-.send{font:inherit;font-weight:600;background:var(--olive);color:var(--olive-ink);border:0;border-radius:999px;padding:0 18px;cursor:pointer}
+.send{font:inherit;font-weight:600;background:var(--olive);color:var(--olive-ink);border:0;border-radius:999px;padding:0 18px;cursor:pointer;transition:transform .1s ease-out}
+.send:active{transform:scale(.94)}
 .suggest{position:absolute;left:16px;right:16px;bottom:calc(100% + 6px);max-height:46vh;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:20}
 .suggest button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer;color:var(--ink)}
 .suggest button:last-child{border-bottom:0}
@@ -91,19 +94,24 @@ input::placeholder{color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.typing i{animation:none;opacity:.6}.log{scroll-behavior:auto}}
 @media (max-width:420px){h1{font-size:29px}}
 
-.welcome{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:30;transition:opacity .5s ease,visibility .5s}
-.welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:30;transition:opacity .5s var(--ease-settle),filter .5s var(--ease-settle),transform .5s var(--ease-settle),visibility .5s}
+.welcome.hide{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.04);filter:blur(6px)}
 .welcome-inner{max-width:420px;width:100%;padding:0 max(28px, env(safe-area-inset-left, 0px)) 0 max(28px, env(safe-area-inset-right, 0px));text-align:center;display:flex;flex-direction:column;align-items:center}
 .welcome-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.welcome h1{font-family:var(--font-display);font-weight:500;font-size:46px;line-height:1.08;margin:14px 0 0;text-wrap:balance}
+.welcome h1{font-family:var(--font-display);font-optical-sizing:auto;font-weight:500;font-size:46px;line-height:1.08;letter-spacing:-.015em;margin:14px 0 0;text-wrap:balance}
 .welcome h1 em{font-style:italic;color:var(--olive)}
 .welcome-rule{width:40px;height:1px;background:var(--line);margin:22px 0}
 .welcome-place{font-size:15px;color:var(--muted)}
 .welcome-count{margin-top:28px;font-size:13px;color:var(--muted);letter-spacing:.02em}
-.welcome-count b{display:block;font-family:var(--font-display);font-size:54px;font-weight:500;color:var(--ink);line-height:1}
-.enter-btn{margin-top:36px;font:inherit;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--olive-ink);background:var(--olive);border:0;border-radius:999px;padding:14px 32px;cursor:pointer}
-.enter-btn:active{opacity:.85}
+.welcome-count b{display:block;font-family:var(--font-display);font-size:54px;font-weight:500;color:var(--ink);line-height:1;letter-spacing:-.02em}
+.enter-btn{margin-top:36px;font:inherit;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--olive-ink);background:var(--olive);border:0;border-radius:999px;padding:14px 32px;cursor:pointer;transition:transform .15s ease-out}
+.enter-btn:active{transform:scale(.95)}
+.app{opacity:0;transform:scale(.98);transition:opacity .45s var(--ease-settle) .05s,transform .45s var(--ease-settle) .05s}
+.app.show{opacity:1;transform:scale(1)}
 @media (max-width:420px){.welcome h1{font-size:38px}.welcome-count b{font-size:44px}}
+@media (prefers-reduced-motion: reduce){
+  .welcome,.welcome.hide,.app,.app.show{transition:opacity .2s ease!important;transform:none!important;filter:none!important}
+}
 </style>
 
 <div class="welcome" id="welcome">
@@ -314,15 +322,23 @@ const INTENTS = [
 let mode = null;
 const log = document.getElementById("log");
 
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function bubble(html, who){
   const el = document.createElement("div");
   el.className = "msg " + who;
   el.innerHTML = html;
   log.appendChild(el);
   log.scrollTop = log.scrollHeight;
+  if (!reduce && el.animate){
+    const fromX = who === "me" ? 10 : -10;
+    el.animate(
+      [{ opacity: 0, transform: `translateY(6px) translateX(${fromX}px) scale(.97)` },
+       { opacity: 1, transform: "translateY(0) translateX(0) scale(1)" }],
+      { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" }
+    );
+  }
   return el;
 }
-const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function botSay(html){
   const t = bubble('<span class="typing" aria-label="Sto scrivendo"><i></i><i></i><i></i></span>', "bot");
   setTimeout(() => {
@@ -495,10 +511,11 @@ function selectIban(btn){
   if (!welcome || !app || !btn) return;
   btn.addEventListener("click", () => {
     app.hidden = false;
+    requestAnimationFrame(() => app.classList.add("show"));
     welcome.classList.add("hide");
     setTimeout(() => { welcome.hidden = true; }, 500);
     const input = document.getElementById("q");
-    if (input) setTimeout(() => input.focus({ preventScroll: true }), 200);
+    if (input) setTimeout(() => input.focus({ preventScroll: true }), 250);
   });
 })();
 
