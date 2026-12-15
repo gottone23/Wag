@@ -106,6 +106,7 @@ input::placeholder{color:var(--muted)}
 .welcome-count b{display:block;font-family:var(--font-display);font-size:54px;font-weight:500;color:var(--ink);line-height:1;letter-spacing:-.02em}
 .enter-btn{margin-top:36px;font:inherit;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--olive-ink);background:var(--olive);border:0;border-radius:999px;padding:14px 32px;cursor:pointer;transition:transform .15s ease-out}
 .enter-btn:active{transform:scale(.95)}
+.welcome-motto{margin-top:22px;font-family:var(--font-display);font-optical-sizing:auto;font-style:italic;font-size:17px;letter-spacing:.01em;color:var(--muted)}
 .app{opacity:0;transform:scale(.98);transition:opacity .45s var(--ease-settle) .05s,transform .45s var(--ease-settle) .05s}
 .app.show{opacity:1;transform:scale(1)}
 @media (max-width:420px){.welcome h1{font-size:38px}.welcome-count b{font-size:44px}}
@@ -122,6 +123,7 @@ input::placeholder{color:var(--muted)}
     <div class="welcome-place">Cutro (KR)</div>
     <div class="welcome-count" id="welcomeCount" hidden></div>
     <button class="enter-btn" id="enterBtn" type="button">Scopri le info utili</button>
+    <div class="welcome-motto">…e comu veni si cunta!</div>
   </div>
 </div>
 
