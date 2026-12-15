@@ -104,34 +104,9 @@ input::placeholder{color:var(--muted)}
 .welcome-place{font-size:15px;color:var(--muted)}
 .welcome-count{margin-top:28px;font-size:13px;color:var(--muted);letter-spacing:.02em}
 .welcome-count b{display:block;font-family:var(--font-display);font-size:54px;font-weight:500;color:var(--ink);line-height:1;letter-spacing:-.02em}
-.enter-wrap{margin-top:40px;display:flex;flex-direction:column;align-items:center}
-.seal-btn{
-  position:relative;width:96px;height:96px;border:0;cursor:pointer;flex:0 0 auto;
-  border-radius:47% 53% 52% 48% / 49% 46% 54% 51%;
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255,255,255,.55), rgba(255,255,255,0) 38%),
-    radial-gradient(circle at 68% 78%, rgba(120,70,30,.28), rgba(120,70,30,0) 45%),
-    radial-gradient(circle at 44% 42%, #e7cda9 0%, #d8b586 45%, #bd8f57 85%, #aa7c46 100%);
-  box-shadow:
-    inset 0 3px 5px rgba(255,255,255,.55),
-    inset 0 -7px 11px rgba(96,58,22,.4),
-    0 8px 16px rgba(60,40,15,.28),
-    0 2px 3px rgba(60,40,15,.18);
-  transition:transform .15s ease-out;
-}
-.seal-btn::before{
-  content:"";position:absolute;inset:11px;border-radius:50% 48% 51% 49% / 50% 53% 47% 50%;
-  box-shadow:inset 0 1.5px 3px rgba(255,255,255,.4), inset 0 -2px 4px rgba(90,55,20,.3);
-  border:1px solid rgba(96,58,22,.22);
-}
-.seal-btn span{
-  position:relative;z-index:1;font-family:var(--font-display);font-optical-sizing:auto;
-  font-style:italic;font-weight:600;font-size:27px;letter-spacing:.01em;color:#6b4423;
-  text-shadow:0 1px 0 rgba(255,255,255,.45), 0 -1px 1px rgba(80,45,15,.35);
-}
-.seal-btn:active{transform:scale(.93)}
-.enter-label{margin-top:14px;font-size:14px;font-weight:600;letter-spacing:.03em;color:var(--olive)}
-.welcome-motto{margin-top:26px;font-family:var(--font-display);font-optical-sizing:auto;font-style:italic;font-size:17px;letter-spacing:.01em;color:var(--muted)}
+.enter-btn{margin-top:36px;font:inherit;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--olive-ink);background:var(--olive);border:0;border-radius:999px;padding:14px 32px;cursor:pointer;transition:transform .15s ease-out}
+.enter-btn:active{transform:scale(.95)}
+.welcome-motto{margin-top:22px;font-family:var(--font-display);font-optical-sizing:auto;font-style:italic;font-size:17px;letter-spacing:.01em;color:var(--muted)}
 .app{opacity:0;transform:scale(.98);transition:opacity .45s var(--ease-settle) .05s,transform .45s var(--ease-settle) .05s}
 .app.show{opacity:1;transform:scale(1)}
 @media (max-width:420px){.welcome h1{font-size:38px}.welcome-count b{font-size:44px}}
@@ -147,10 +122,7 @@ input::placeholder{color:var(--muted)}
     <div class="welcome-rule"></div>
     <div class="welcome-place">Cutro (KR)</div>
     <div class="welcome-count" id="welcomeCount" hidden></div>
-    <div class="enter-wrap">
-      <button class="seal-btn" id="enterBtn" type="button" aria-label="Scopri le info utili"><span>A&amp;G</span></button>
-      <div class="enter-label">Scopri le info utili</div>
-    </div>
+    <button class="enter-btn" id="enterBtn" type="button">Scopri le info utili</button>
     <div class="welcome-motto">…e comu veni si cunta!</div>
   </div>
 </div>
